@@ -1,0 +1,115 @@
+/*
+  Basic, modern styling for the calculator.
+  Comments explain layout and design choices.
+*/
+
+:root {
+  --bg: #0f172a;            /* slate-900 */
+  --panel: #111827;         /* gray-900 */
+  --text: #e5e7eb;          /* gray-200 */
+  --muted: #94a3b8;         /* slate-400 */
+  --accent: #22d3ee;        /* cyan-400 */
+  --op: #f59e0b;            /* amber-500 */
+  --fn: #6b7280;            /* gray-500 */
+  --eq: #22c55e;            /* green-500 */
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(135deg, #0b1220, var(--bg));
+  color: var(--text);
+  display: grid;
+  place-items: center;       /* centers child both axes */
+  padding: 24px;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 380px;
+  background: var(--panel);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Display area with two lines: history and value */
+.display {
+  padding: 20px 16px 8px;
+  text-align: right;
+  min-height: 120px;         /* ensures stable height */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.display__history {
+  min-height: 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display__value {
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Grid of keys: 4 columns, last row has wide zero */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 14px;
+}
+
+.key {
+  appearance: none;
+  border: none;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.5);
+}
+
+.key:hover { background: rgba(255,255,255,0.1); }
+.key:active { transform: translateY(1px); }
+.key:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.key--op { background: rgba(245, 158, 11, 0.18); }
+.key--fn { background: rgba(107, 114, 128, 0.18); }
+.key--eq { background: rgba(34, 197, 94, 0.22); }
+
+/* Make zero button span two columns */
+.key--zero {
+  grid-column: span 2;
+}
+
+/* Small screens: slightly tighter spacing */
+@media (max-width: 360px) {
+  .keys { gap: 8px; padding: 12px; }
+  .key { height: 52px; font-size: 1.05rem; }
+}
